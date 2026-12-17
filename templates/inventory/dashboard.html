@@ -1,0 +1,62 @@
+{% extends "inventory/base.html" %}
+{% block title %}Dashboard — StockKeeper{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <p class="muted">Overview of your inventory at a glance.</p>
+</div>
+
+<div class="stats-grid">
+  <div class="card stat"><span class="stat-icon blue">▦</span><span class="stat-num">{{ stats.total }}</span><span class="stat-label">Total Products</span></div>
+  <div class="card stat"><span class="stat-icon slate">≡</span><span class="stat-num">{{ stats.stock }}</span><span class="stat-label">Total Stock Units</span></div>
+  <div class="card stat"><span class="stat-icon amber">▲</span><span class="stat-num">{{ stats.low }}</span><span class="stat-label">Low Stock</span></div>
+  <div class="card stat"><span class="stat-icon red">✕</span><span class="stat-num">{{ stats.out }}</span><span class="stat-label">Out of Stock</span></div>
+</div>
+
+<div class="card">
+  <h2>Needs Attention</h2>
+  {% if attention %}
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Quantity</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for p in attention %}
+      <tr>
+        <td><code>{{ p.sku }}</code></td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.quantity }}</td>
+        <td>
+          {% if p.status == 'out' %}<span class="badge red">Out of Stock</span>
+          {% else %}<span class="badge amber">Low</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">All products are well stocked. Nothing needs attention.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Recently Updated</h2>
+  {% if recent %}
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Quantity</th></tr></thead>
+    <tbody>
+      {% for p in recent %}
+      <tr>
+        <td><code>{{ p.sku }}</code></td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.category }}</td>
+        <td>${{ p.price }}</td>
+        <td>{{ p.quantity }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No products yet. <a href="{% url 'product_create' %}">Add your first product</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}
